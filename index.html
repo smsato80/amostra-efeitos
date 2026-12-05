@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laboratório de Efeitos — SatoTech</title>
+<meta name="description" content="Página de laboratório da SatoTech: experimente um por um os efeitos visuais usados nas amostras e sites premium.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#00A651;
+  --green-d:#0B6B3A;
+  --green-soft:#E5F5EC;
+  --ink:#0F1115;
+  --ink-2:#171B21;
+  --paper:#FFFFFF;
+  --paper-soft:#F2F5F3;
+  --mut:#55615A;
+  --mut-dark:#A9B8AF;
+  --line:#DFE7E1;
+  --radius:16px;
+  --pad-x:clamp(20px,5.5vw,40px);
+  --font-d:"Montserrat",sans-serif;
+  --font-b:"Inter",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:var(--font-b);font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--green-d);outline-offset:3px}
+section{scroll-margin-top:76px}
+
+/* ---------- barra de progresso de leitura (efeito 10, ativa na página toda) ---------- */
+#rdprog{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--green),#37D67F);transform:scaleX(0);transform-origin:0 50%;z-index:1500;pointer-events:none}
+
+/* ---------- cabeçalho fixo (fundo opaco medido) ---------- */
+header.site{position:fixed;top:0;left:0;right:0;z-index:1200;background:#0F1115;border-bottom:1px solid #23282F}
+.hd-in{max-width:920px;margin:0 auto;padding:12px var(--pad-x);display:flex;align-items:center;gap:12px}
+.hd-mark{width:34px;height:34px;flex:0 0 auto;border:2px solid var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:800;font-size:1.05rem;color:#fff}
+.hd-name{font-family:var(--font-d);font-weight:800;letter-spacing:.14em;color:#fff;font-size:.98rem;line-height:1.2}
+.hd-sub{display:block;font-family:var(--font-b);font-weight:500;font-size:.62rem;letter-spacing:.3em;color:var(--green);margin-top:2px}
+.hd-pill{margin-left:auto;flex:0 0 auto;font-size:.66rem;font-weight:700;letter-spacing:.08em;color:#0F1115;background:var(--green);border-radius:999px;padding:6px 12px;text-transform:uppercase}
+
+/* ---------- abertura cinematográfica (efeito 12) ---------- */
+#opening{display:none}
+html.fx #opening{position:fixed;inset:0;z-index:2000;background:#0F1115;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .9s ease,visibility .9s;padding:24px}
+html.fx #opening.done{opacity:0;visibility:hidden;pointer-events:none}
+#opening .o-mark{width:104px;height:104px;border:2px solid var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:800;font-size:3rem;color:#fff;animation:opIn 1.4s ease both}
+#opening .o-line{width:0;height:2px;background:var(--green);animation:opLine 1.3s .45s ease forwards}
+#opening .o-name{font-family:var(--font-d);font-weight:800;font-size:clamp(1.25rem,5vw,1.8rem);letter-spacing:.42em;text-indent:.42em;color:#fff;animation:opIn 1.1s .65s ease both;text-align:center}
+#opening .o-sub{font-size:.64rem;font-weight:700;letter-spacing:.5em;text-indent:.5em;color:var(--green);animation:opIn 1.1s .95s ease both;text-align:center}
+#opening .o-skip{position:absolute;bottom:26px;font-size:.7rem;letter-spacing:.18em;color:var(--mut-dark);animation:opIn 1s 1.4s ease both}
+@keyframes opIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes opLine{to{width:min(210px,60vw)}}
+
+/* ---------- hero (efeitos 1, 8 e 9 combinados) ---------- */
+.hero{background:var(--ink);color:#fff;padding-top:58px}
+.hero-visual{position:relative;height:min(46vh,420px);overflow:hidden;background:
+  radial-gradient(700px 340px at 85% -10%,rgba(0,166,81,.38),transparent 62%),
+  radial-gradient(560px 420px at 8% 115%,rgba(11,107,58,.5),transparent 65%),
+  repeating-linear-gradient(115deg,rgba(255,255,255,.045) 0 2px,transparent 2px 26px),
+  linear-gradient(160deg,#141A20,#0F1115 70%)}
+.hero-visual .kb{position:absolute;inset:-6%;background:
+  radial-gradient(520px 300px at 78% 22%,rgba(55,214,127,.30),transparent 60%),
+  radial-gradient(420px 320px at 18% 82%,rgba(0,166,81,.28),transparent 62%);animation:kb 24s ease-in-out infinite alternate;will-change:transform}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.13) translate(-1.5%,1.5%)}}
+.hero-sweep{position:absolute;top:-25%;bottom:-25%;left:0;width:32%;background:linear-gradient(100deg,transparent,rgba(120,255,180,.10) 42%,rgba(120,255,180,.26) 50%,rgba(120,255,180,.10) 58%,transparent);transform:translateX(-240%) skewX(-8deg);pointer-events:none;z-index:2}
+.hero-visual.sweep-go .hero-sweep{animation:sweep 1.7s .15s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes sweep{to{transform:translateX(580%) skewX(-8deg)}}
+.hero-big{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:1}
+.hero-big span{font-family:var(--font-d);font-weight:800;font-size:clamp(4.5rem,22vw,9rem);color:transparent;-webkit-text-stroke:2px rgba(0,166,81,.55);letter-spacing:.05em}
+.hero-body{max-width:920px;margin:0 auto;padding:34px var(--pad-x) 46px}
+.hero-kicker{font-size:.7rem;font-weight:700;letter-spacing:.32em;color:var(--green);margin-bottom:14px}
+.hero h1{font-family:var(--font-d);font-weight:800;font-size:clamp(1.9rem,7.4vw,3.1rem);line-height:1.14}
+.hero h1 .hl{color:var(--green)}
+.hero-sub{margin-top:14px;color:#D7DED9;max-width:36em}
+.hero-note{margin-top:18px;font-size:.85rem;color:var(--mut-dark);border-left:3px solid var(--green);padding-left:12px;max-width:36em}
+
+/* cascata do hero (gatilho via JS, classe fx) */
+html.fx .hero-body .fx-in{opacity:0;animation:fxUp .7s cubic-bezier(.22,.61,.36,1) both;animation-delay:var(--fxd,0s)}
+@keyframes fxUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* ---------- navegação dos efeitos ---------- */
+.fx-nav{max-width:920px;margin:0 auto;padding:26px var(--pad-x) 6px}
+.fx-nav p{font-size:.85rem;color:var(--mut);margin-bottom:12px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+.chip{flex:0 0 auto;text-decoration:none;font-size:.8rem;font-weight:700;color:var(--green-d);background:var(--green-soft);border:1px solid #CBE8D6;border-radius:999px;padding:8px 14px}
+.chip b{color:var(--ink);margin-right:6px}
+
+/* ---------- seções de efeito ---------- */
+.fx-sec{max-width:920px;margin:0 auto;padding:56px var(--pad-x)}
+.fx-sec.dark{background:var(--ink);color:#fff;max-width:none}
+.fx-sec.dark .fx-in-wrap{max-width:920px;margin:0 auto}
+.fx-sec.soft{background:var(--paper-soft);max-width:none}
+.fx-sec.soft .fx-in-wrap{max-width:920px;margin:0 auto}
+.fx-tag{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.22em;color:var(--green-d);background:var(--green-soft);border-radius:999px;padding:6px 12px;margin-bottom:14px}
+.fx-sec.dark .fx-tag{color:#37D67F;background:rgba(0,166,81,.16)}
+.fx-sec h2{font-family:var(--font-d);font-weight:800;font-size:clamp(1.45rem,5.4vw,2rem);line-height:1.2}
+.fx-when{margin-top:10px;color:var(--mut);max-width:38em}
+.fx-sec.dark .fx-when{color:var(--mut-dark)}
+.demo{margin-top:26px}
+.replay{margin-top:16px;display:inline-flex;align-items:center;gap:8px;background:transparent;border:1.5px solid var(--green-d);color:var(--green-d);font-family:var(--font-b);font-weight:700;font-size:.85rem;border-radius:999px;padding:10px 18px;cursor:pointer;min-height:44px}
+.replay:active{transform:scale(.97)}
+.fx-sec.dark .replay{border-color:var(--green);color:#37D67F}
+
+/* reveal genérico endurecido */
+html.fx [data-fx]{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1)}
+html.fx [data-fx].fx-in{opacity:1;transform:none}
+html.fx-all [data-fx]{opacity:1!important;transform:none!important}
+
+/* demo 1: cascata */
+.demo-hero{background:var(--ink);border-radius:var(--radius);padding:28px 24px;color:#fff}
+.demo-hero .dh-k{font-size:.66rem;font-weight:700;letter-spacing:.3em;color:var(--green);margin-bottom:10px}
+.demo-hero h3{font-family:var(--font-d);font-weight:800;font-size:1.5rem;line-height:1.25}
+.demo-hero p{margin-top:8px;color:#D7DED9;font-size:.92rem}
+.demo-hero .dh-row{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+html.fx .cst{opacity:0}
+html.fx .play .cst{animation:fxUp .7s cubic-bezier(.22,.61,.36,1) both;animation-delay:var(--fxd,0s)}
+
+/* demo 2: reveal */
+.rv-grid{display:grid;gap:12px}
+.rv-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.rv-card h3{font-family:var(--font-d);font-weight:700;font-size:1.02rem;margin-bottom:6px}
+.rv-card p{color:var(--mut);font-size:.92rem}
+
+/* demo 3: contadores */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}
+.stat{background:var(--ink);border-radius:var(--radius);padding:22px 8px;color:#fff}
+.stat strong{display:block;font-family:var(--font-d);font-weight:800;font-size:clamp(1.5rem,6.4vw,2.1rem);color:var(--green);line-height:1.15}
+.stat span{font-size:.78rem;color:var(--mut-dark)}
+
+/* demo 4: marquee */
+.marquee{background:var(--green);overflow:hidden;padding:14px 0;border-radius:var(--radius)}
+.mq-track{display:flex;width:max-content;animation:mqMove 24s linear infinite}
+.marquee:hover .mq-track{animation-play-state:paused}
+.mq-group{display:flex;align-items:center;flex-shrink:0}
+.mq-item{font-family:var(--font-d);font-weight:800;font-size:1.05rem;letter-spacing:.06em;color:#fff;white-space:nowrap;padding:0 24px}
+.mq-dia{width:8px;height:8px;background:#0F1115;transform:rotate(45deg);flex-shrink:0;opacity:.55}
+@keyframes mqMove{to{transform:translateX(-50%)}}
+
+/* demo 5: split reveal */
+.split-demo{background:var(--green-soft);border:1px solid #CBE8D6;border-radius:var(--radius);padding:30px 24px}
+.split-demo h3{font-family:var(--font-d);font-weight:800;font-size:clamp(1.5rem,6.4vw,2.1rem);line-height:1.25;color:var(--ink)}
+.wm{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .03em .12em;margin:0 -.03em -.12em}
+.ww{display:inline-block}
+html.fx2 .ww{transform:translateY(112%);transition:transform .9s cubic-bezier(.22,.61,.36,1);transition-delay:calc(var(--i,0)*55ms);will-change:transform}
+html.fx2 .split-in .ww{transform:none}
+html.fx2-all .ww{transform:none!important}
+
+/* demo 6: cortina clip-path */
+.wipe-frame{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:4/3;background:
+  radial-gradient(420px 260px at 80% 15%,rgba(55,214,127,.5),transparent 60%),
+  radial-gradient(380px 300px at 15% 90%,rgba(11,107,58,.65),transparent 62%),
+  repeating-linear-gradient(115deg,rgba(255,255,255,.06) 0 2px,transparent 2px 24px),
+  linear-gradient(150deg,#182028,#0F1115 75%)}
+.wipe-frame .wf-label{position:absolute;left:18px;bottom:16px;color:#fff;font-family:var(--font-d);font-weight:700;font-size:.95rem;letter-spacing:.04em}
+.wipe-frame .wf-sub{position:absolute;left:18px;bottom:40px;color:var(--green);font-size:.68rem;font-weight:700;letter-spacing:.28em}
+html.fx2 [data-wipe]{clip-path:inset(0 100% 0 0)}
+html.fx2 [data-wipe].wipe-in{clip-path:inset(0 0 0 0);transition:clip-path 1.15s cubic-bezier(.22,.61,.36,1)}
+html.fx2-all [data-wipe]{clip-path:inset(0 0 0 0)!important}
+
+/* demo 7: tilt 3D + brilho */
+.tilt-grid{display:grid;gap:12px}
+@media(min-width:640px){.tilt-grid{grid-template-columns:1fr 1fr}.rv-grid{grid-template-columns:repeat(3,1fr)}}
+.tilt{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;transform-style:preserve-3d;overflow:hidden}
+.tilt h3{font-family:var(--font-d);font-weight:700;font-size:1.05rem;margin-bottom:6px}
+.tilt p{color:var(--mut);font-size:.92rem}
+.tilt::after{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(0,166,81,.20),transparent 62%);opacity:0;transition:opacity .35s;pointer-events:none;border-radius:inherit}
+.tilt:hover::after,.tilt.glow::after{opacity:1}
+
+/* demo 8: ken burns */
+.kb-frame{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:16/10;background:#0F1115}
+.kb-frame .kb{position:absolute;inset:-6%;background:
+  radial-gradient(480px 280px at 76% 20%,rgba(55,214,127,.42),transparent 60%),
+  radial-gradient(400px 300px at 16% 84%,rgba(0,166,81,.4),transparent 62%),
+  repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 24px),
+  linear-gradient(150deg,#182028,#0F1115 75%);animation:kb 18s ease-in-out infinite alternate;will-change:transform}
+.kb-frame .kb-label{position:absolute;left:18px;bottom:16px;z-index:1;color:#fff;font-family:var(--font-d);font-weight:700;font-size:.95rem}
+
+/* demo 9: feixe de luz */
+.beam-panel{position:relative;border-radius:var(--radius);overflow:hidden;background:linear-gradient(150deg,#182028,#0F1115 75%);padding:34px 24px;color:#fff}
+.beam-panel h3{font-family:var(--font-d);font-weight:800;font-size:1.35rem;line-height:1.3;max-width:16em}
+.beam-panel p{margin-top:8px;color:#D7DED9;font-size:.92rem;max-width:32em}
+.beam{position:absolute;top:-25%;bottom:-25%;left:0;width:32%;background:linear-gradient(100deg,transparent,rgba(120,255,180,.12) 42%,rgba(120,255,180,.30) 50%,rgba(120,255,180,.12) 58%,transparent);transform:translateX(-240%) skewX(-8deg);pointer-events:none}
+.beam-panel.sweep-go .beam{animation:sweep 1.7s .1s cubic-bezier(.4,0,.2,1) forwards}
+
+/* demo 10: progresso (mini) */
+.prog-demo{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.prog-demo .pd-track{height:8px;background:var(--green-soft);border-radius:99px;overflow:hidden}
+.prog-demo .pd-fill{height:100%;width:100%;background:linear-gradient(90deg,var(--green),#37D67F);transform:scaleX(0);transform-origin:0 50%}
+.prog-demo p{margin-top:12px;color:var(--mut);font-size:.9rem}
+
+/* demo 11: botão pulsante + brilho */
+.cta-demo{display:flex;flex-direction:column;gap:12px;max-width:420px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 22px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;text-align:center;position:relative;overflow:hidden;transition:transform .18s ease}
+.btn-main{background:var(--green-d);color:#fff;animation:fxPulse 2.8s ease-in-out infinite}
+@keyframes fxPulse{0%,100%{box-shadow:0 8px 22px rgba(15,17,21,.18)}50%{box-shadow:0 0 0 7px rgba(0,166,81,.28),0 14px 30px rgba(15,17,21,.22)}}
+.btn-shine::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);pointer-events:none}
+.btn-shine:hover::after,.btn-shine:active::after{transform:translateX(120%);transition:transform .8s ease}
+.btn:active{transform:scale(.97)}
+.btn-ghost{background:transparent;color:var(--green-d);border:1.5px solid var(--green-d);animation:none}
+
+/* rodapé */
+footer{background:var(--ink);color:var(--mut-dark);padding:36px var(--pad-x) 44px;text-align:center;font-size:.82rem;line-height:2}
+footer .f-brand{font-family:var(--font-d);font-weight:800;letter-spacing:.2em;color:#fff}
+.selo{box-sizing:border-box;width:100%;margin-top:16px;padding:12px 18px 14px;border-top:1px solid rgba(255,255,255,.16);text-align:center;font-size:12px;line-height:1.7;letter-spacing:.03em;opacity:.9;color:#D7DED9}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  html.fx #opening{display:none!important}
+  html.fx [data-fx],html.fx .cst{opacity:1!important;transform:none!important}
+  html.fx2 .ww{transform:none!important}
+  html.fx2 [data-wipe]{clip-path:none!important}
+  .mq-track{animation:none!important}
+}
+</style>
+<script>document.documentElement.classList.add('fx');</script>
+</head>
+<body>
+
+<div id="rdprog" aria-hidden="true"></div>
+
+<div id="opening" aria-hidden="true">
+  <div class="o-mark">S</div>
+  <div class="o-line"></div>
+  <div class="o-name">SATOTECH</div>
+  <div class="o-sub">LABORATÓRIO DE EFEITOS</div>
+  <div class="o-skip">TOQUE PARA PULAR</div>
+</div>
+
+<header class="site">
+  <div class="hd-in">
+    <div class="hd-mark" aria-hidden="true">S</div>
+    <div class="hd-name">SATOTECH<span class="hd-sub">LABORATÓRIO DE EFEITOS</span></div>
+    <div class="hd-pill">Amostra</div>
+  </div>
+</header>
+
+<!-- HERO: cascata (1) + zoom lento (8) + feixe de luz (9) -->
+<div class="hero">
+  <div class="hero-visual" id="heroVisual">
+    <div class="kb" aria-hidden="true"></div>
+    <div class="hero-big" aria-hidden="true"><span>S</span></div>
+    <div class="hero-sweep" aria-hidden="true"></div>
+  </div>
+  <div class="hero-body">
+    <p class="hero-kicker fx-in" style="--fxd:.05s">LABORATÓRIO DE EFEITOS · SATOTECH</p>
+    <h1 class="fx-in" style="--fxd:.16s">Sinta cada efeito que a gente coloca <span class="hl">no seu site</span></h1>
+    <p class="hero-sub fx-in" style="--fxd:.27s">Esta página é o nosso laboratório: cada efeito do repertório SatoTech está aqui embaixo, um por um, funcionando de verdade. Role a página e experimente.</p>
+    <p class="hero-note fx-in" style="--fxd:.38s">Aqui em cima já estão três trabalhando juntos: a entrada em cascata deste texto, o zoom lento do painel e o feixe de luz que atravessa a tela.</p>
+  </div>
+</div>
+
+<nav class="fx-nav" aria-label="Índice de efeitos">
+  <p>Toque num efeito pra ir direto a ele:</p>
+  <div class="chips">
+    <a class="chip" href="#fx1"><b>01</b>Cascata</a>
+    <a class="chip" href="#fx2"><b>02</b>Revelação</a>
+    <a class="chip" href="#fx3"><b>03</b>Contadores</a>
+    <a class="chip" href="#fx4"><b>04</b>Letreiro</a>
+    <a class="chip" href="#fx5"><b>05</b>Palavra por palavra</a>
+    <a class="chip" href="#fx6"><b>06</b>Cortina</a>
+    <a class="chip" href="#fx7"><b>07</b>Cartão 3D</a>
+    <a class="chip" href="#fx8"><b>08</b>Zoom lento</a>
+    <a class="chip" href="#fx9"><b>09</b>Feixe de luz</a>
+    <a class="chip" href="#fx10"><b>10</b>Progresso</a>
+    <a class="chip" href="#fx11"><b>11</b>Botão pulsante</a>
+    <a class="chip" href="#fx12"><b>12</b>Abertura</a>
+  </div>
+</nav>
+
+<!-- 01 CASCATA -->
+<section class="fx-sec" id="fx1">
+  <span class="fx-tag">EFEITO 01</span>
+  <h2 data-fx>Cascata de Entrada</h2>
+  <p class="fx-when" data-fx>Os elementos da primeira tela sobem um depois do outro, em ritmo. Dá a sensação de página “montada na sua frente”. Usamos na abertura de toda página, nos textos principais.</p>
+  <div class="demo">
+    <div class="demo-hero" id="demoCascade">
+      <div class="dh-k cst" style="--fxd:.05s">NEGÓCIO DE DEMONSTRAÇÃO</div>
+      <h3 class="cst" style="--fxd:.16s">Sua loja, apresentada em ritmo</h3>
+      <p class="cst" style="--fxd:.27s">Nome, frase principal e botão aparecem em sequência, guiando o olho de quem chegou.</p>
+      <div class="dh-row cst" style="--fxd:.38s">
+        <a class="btn btn-main" style="animation:none;min-height:48px;padding:10px 20px" href="#fx1" onclick="return false">Botão principal</a>
+      </div>
+    </div>
+    <button class="replay" type="button" data-replay="cascade">↻ Rever a cascata</button>
+  </div>
+</section>
+
+<!-- 02 REVELAÇÃO -->
+<section class="fx-sec soft" id="fx2">
+  <div class="fx-in-wrap">
+  <span class="fx-tag">EFEITO 02</span>
+  <h2 data-fx>Revelação no Scroll</h2>
+  <p class="fx-when" data-fx>Cada bloco aparece suavemente quando entra na tela, conforme a pessoa rola. Mantém a página viva do começo ao fim. Usamos em todas as seções.</p>
+  <div class="demo rv-grid">
+    <div class="rv-card" data-fx><h3>Bloco um</h3><p>Este cartão subiu e acendeu quando entrou na sua tela.</p></div>
+    <div class="rv-card" data-fx><h3>Bloco dois</h3><p>O movimento é curto e leve, só pra guiar o olho, sem atrapalhar a leitura.</p></div>
+    <div class="rv-card" data-fx><h3>Bloco três</h3><p>Role de volta pra cima e desça de novo: ele não repete, fica no lugar.</p></div>
+  </div>
+  </div>
+</section>
+
+<!-- 03 CONTADORES -->
+<section class="fx-sec" id="fx3">
+  <span class="fx-tag">EFEITO 03</span>
+  <h2 data-fx>Contadores Vivos</h2>
+  <p class="fx-when" data-fx>Os números da página contam de zero até o valor real quando aparecem. Chama atenção justamente pros números que vendem: nota, avaliações, anos de casa.</p>
+  <div class="demo">
+    <div class="stats">
+      <div class="stat" data-fx><strong data-count="128" data-decimals="0" data-final="128">128</strong><span>projetos entregues*</span></div>
+      <div class="stat" data-fx><strong data-count="4.9" data-decimals="1" data-final="4,9">4,9</strong><span>nota média*</span></div>
+      <div class="stat" data-fx><strong data-count="12" data-decimals="0" data-final="12">12</strong><span>efeitos neste laboratório</span></div>
+    </div>
+    <p style="margin-top:12px;font-size:.8rem;color:var(--mut)">*Números fictícios, só pra demonstração do efeito.</p>
+    <button class="replay" type="button" data-replay="counters">↻ Contar de novo</button>
+  </div>
+</section>
+
+<!-- 04 MARQUEE -->
+<section class="fx-sec" id="fx4">
+  <span class="fx-tag">EFEITO 04</span>
+  <h2 data-fx>Letreiro Contínuo</h2>
+  <p class="fx-when" data-fx>Uma faixa que desliza sem parar com os itens da casa: serviços, sabores, especialidades. Dá movimento e resume a oferta num relance. Pausa quando a pessoa encosta o mouse.</p>
+  <div class="demo">
+    <div class="marquee" aria-label="Letreiro de demonstração">
+      <div class="mq-track">
+        <div class="mq-group"><span class="mq-item">Design premium</span><span class="mq-dia"></span><span class="mq-item">Feito à mão</span><span class="mq-dia"></span><span class="mq-item">Pensado pro celular</span><span class="mq-dia"></span><span class="mq-item">Sua marca em destaque</span><span class="mq-dia"></span><span class="mq-item">Movimento com propósito</span><span class="mq-dia"></span></div>
+        <div class="mq-group" aria-hidden="true"><span class="mq-item">Design premium</span><span class="mq-dia"></span><span class="mq-item">Feito à mão</span><span class="mq-dia"></span><span class="mq-item">Pensado pro celular</span><span class="mq-dia"></span><span class="mq-item">Sua marca em destaque</span><span class="mq-dia"></span><span class="mq-item">Movimento com propósito</span><span class="mq-dia"></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 SPLIT -->
+<section class="fx-sec" id="fx5">
+  <span class="fx-tag">EFEITO 05</span>
+  <h2 data-fx>Título Palavra por Palavra</h2>
+  <p class="fx-when" data-fx>O título da seção sobe palavra por palavra, como se estivesse sendo escrito na hora. Reservado pros títulos mais importantes, pra dar peso de manchete.</p>
+  <div class="demo">
+    <div class="split-demo">
+      <h3 id="demoSplit">Um título que chega palavra por palavra</h3>
+    </div>
+    <button class="replay" type="button" data-replay="split">↻ Rever o título</button>
+  </div>
+</section>
+
+<!-- 06 CORTINA -->
+<section class="fx-sec" id="fx6">
+  <span class="fx-tag">EFEITO 06</span>
+  <h2 data-fx>Cortina de Foto</h2>
+  <p class="fx-when" data-fx>A foto principal se abre como uma cortina, da esquerda pra direita, quando entra na tela. Valoriza a melhor imagem da casa: fachada, produto, equipe.</p>
+  <div class="demo">
+    <div class="wipe-frame" data-wipe>
+      <div class="wf-sub">FOTO DE DEMONSTRAÇÃO</div>
+      <div class="wf-label">A imagem se revela como cortina</div>
+    </div>
+    <button class="replay" type="button" data-replay="wipe">↻ Abrir a cortina de novo</button>
+  </div>
+</section>
+
+<!-- 07 TILT -->
+<section class="fx-sec soft" id="fx7">
+  <div class="fx-in-wrap">
+  <span class="fx-tag">EFEITO 07</span>
+  <h2 data-fx>Cartão 3D Vivo</h2>
+  <p class="fx-when" data-fx>O cartão inclina de leve seguindo o dedo ou o mouse, com um brilho que acompanha o toque. No celular, toque e arraste o dedo sobre o cartão pra sentir. Usamos nos cartões de serviços e produtos.</p>
+  <div class="demo tilt-grid">
+    <div class="tilt"><h3>Cartão um</h3><p>Passe o mouse ou arraste o dedo: ele inclina e o brilho segue você.</p></div>
+    <div class="tilt"><h3>Cartão dois</h3><p>O efeito é sutil, de propósito: passa sensação de objeto físico, sem virar brinquedo.</p></div>
+  </div>
+  </div>
+</section>
+
+<!-- 08 KEN BURNS -->
+<section class="fx-sec" id="fx8">
+  <span class="fx-tag">EFEITO 08</span>
+  <h2 data-fx>Zoom Lento</h2>
+  <p class="fx-when" data-fx>A imagem de fundo respira com um zoom bem lento e contínuo. Dá vida à primeira tela sem precisar de vídeo pesado. É o mesmo zoom do painel no topo desta página.</p>
+  <div class="demo">
+    <div class="kb-frame" data-fx>
+      <div class="kb" aria-hidden="true"></div>
+      <div class="kb-label">Repare: a imagem nunca fica parada</div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 FEIXE -->
+<section class="fx-sec dark" id="fx9">
+  <div class="fx-in-wrap">
+  <span class="fx-tag">EFEITO 09</span>
+  <h2 data-fx>Feixe de Luz</h2>
+  <p class="fx-when" data-fx>Um feixe de luz atravessa a primeira tela uma única vez, logo depois da entrada. É o “uau” inicial: rápido, elegante e não se repete pra não cansar.</p>
+  <div class="demo">
+    <div class="beam-panel" id="demoBeam">
+      <div class="beam" aria-hidden="true"></div>
+      <h3>A luz passa uma vez só</h3>
+      <p>Ele disparou quando esta seção entrou na tela. Quer ver de novo? Aperte o botão.</p>
+    </div>
+    <button class="replay" type="button" data-replay="beam">↻ Disparar o feixe</button>
+  </div>
+  </div>
+</section>
+
+<!-- 10 PROGRESSO -->
+<section class="fx-sec" id="fx10">
+  <span class="fx-tag">EFEITO 10</span>
+  <h2 data-fx>Barra de Progresso</h2>
+  <p class="fx-when" data-fx>Uma linhazinha no topo da tela mostra quanto da página já foi lido. Você está usando ela agora mesmo: repare na linha verde no topo enquanto rola.</p>
+  <div class="demo">
+    <div class="prog-demo">
+      <div class="pd-track"><div class="pd-fill" id="pdFill"></div></div>
+      <p>Esta barrinha aqui dentro acompanha a mesma rolagem da página, pra você comparar com a do topo.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 11 BOTÃO PULSANTE -->
+<section class="fx-sec" id="fx11">
+  <span class="fx-tag">EFEITO 11</span>
+  <h2 data-fx>Botão Pulsante</h2>
+  <p class="fx-when" data-fx>O botão principal pulsa um brilho suave, sem parar, até a pessoa clicar. É o efeito que mais trabalha pela venda: o olho volta pra ele toda hora. Toque nele e veja também o brilho atravessar.</p>
+  <div class="demo cta-demo">
+    <a class="btn btn-main btn-shine" href="#fx11" onclick="return false">Este é o botão principal</a>
+    <a class="btn btn-ghost" href="#fx11" onclick="return false">Este é o secundário, sem pulso</a>
+  </div>
+</section>
+
+<!-- 12 ABERTURA -->
+<section class="fx-sec dark" id="fx12">
+  <div class="fx-in-wrap">
+  <span class="fx-tag">EFEITO 12</span>
+  <h2 data-fx>Abertura de Cinema</h2>
+  <p class="fx-when" data-fx>Antes da página, uma abertura curta com a marca, como a vinheta de um filme. Dura poucos segundos, pula com um toque e aparece só uma vez por visita. Foi ela que abriu esta página.</p>
+  <div class="demo">
+    <button class="replay" type="button" data-replay="opening">↻ Rever a abertura</button>
+  </div>
+  </div>
+</section>
+
+<footer>
+  <div class="f-brand">SATOTECH</div>
+  Laboratório de efeitos: página de demonstração com conteúdo fictício, criada pra experimentar os efeitos do repertório SatoTech.
+  <div class="selo" role="note">Laboratório de efeitos — SatoTech. Página de demonstração, sem oferta comercial.<br>「SatoTechのエフェクト実験ページです。デモページです。」</div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var root = document.documentElement;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO = 'IntersectionObserver' in window;
+  root.classList.add('fx2');
+
+  /* ---------- progresso de leitura (topo + mini da seção 10) ---------- */
+  var pb = document.getElementById('rdprog');
+  var pdFill = document.getElementById('pdFill');
+  var pTick = false;
+  function updProg(){
+    pTick = false;
+    var h = document.documentElement;
+    var max = h.scrollHeight - window.innerHeight;
+    var v = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+    if (pb) pb.style.transform = 'scaleX(' + v + ')';
+    if (pdFill) pdFill.style.transform = 'scaleX(' + v + ')';
+  }
+  window.addEventListener('scroll', function(){ if (!pTick) { pTick = true; requestAnimationFrame(updProg); } }, {passive:true});
+  updProg();
+
+  /* ---------- abertura cinematográfica ---------- */
+  var opening = document.getElementById('opening');
+  var openingTimer = null;
+  function killOpening(){ if (opening) opening.classList.add('done'); }
+  function showOpening(){
+    if (!opening) return;
+    opening.classList.remove('done');
+    /* reinicia as animações internas */
+    var kids = opening.children;
+    for (var i = 0; i < kids.length; i++) {
+      kids[i].style.animation = 'none';
+      void kids[i].offsetWidth;
+      kids[i].style.animation = '';
+    }
+    clearTimeout(openingTimer);
+    openingTimer = setTimeout(killOpening, 3000);
+  }
+  if (opening) {
+    var seen = false;
+    try { seen = !!sessionStorage.getItem('fxLabOpen'); } catch(e){}
+    if (reduce || seen) {
+      opening.classList.add('done');
+    } else {
+      try { sessionStorage.setItem('fxLabOpen', '1'); } catch(e){}
+      openingTimer = setTimeout(killOpening, 3000);
+      opening.addEventListener('click', killOpening);
+      opening.addEventListener('touchstart', killOpening, {passive:true});
+    }
+    setTimeout(function(){ if (opening && opening.parentNode && !window.__openingKeep) opening.parentNode.removeChild(opening); }, 30000);
+  }
+
+  /* ---------- feixe de luz do hero (uma vez, ao fim da cascata) ---------- */
+  var heroVisual = document.getElementById('heroVisual');
+  function heroSweep(){ if (heroVisual) heroVisual.classList.add('sweep-go'); }
+  if (!reduce && heroVisual) { setTimeout(heroSweep, 1500); setTimeout(heroSweep, 3800); }
+
+  /* ---------- split reveal (seção 5) ---------- */
+  var splitEl = document.getElementById('demoSplit');
+  if (splitEl) {
+    var idx = 0, frag = document.createDocumentFragment();
+    splitEl.textContent.split(/(\s+)/).forEach(function(part){
+      if (!part) return;
+      if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+      var w = document.createElement('span'); w.className = 'wm';
+      var inner = document.createElement('span'); inner.className = 'ww';
+      inner.style.setProperty('--i', idx++); inner.textContent = part;
+      w.appendChild(inner); frag.appendChild(w);
+    });
+    splitEl.textContent = '';
+    splitEl.appendChild(frag);
+  }
+  function fireSplit(){ if (splitEl) splitEl.classList.add('split-in'); }
+
+  /* ---------- reveals endurecidos + gatilhos por seção ---------- */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-fx]'));
+  var wipeEls = Array.prototype.slice.call(document.querySelectorAll('[data-wipe]'));
+  var cascadeBox = document.getElementById('demoCascade');
+  var beamPanel = document.getElementById('demoBeam');
+  function fireCascade(){ if (cascadeBox) cascadeBox.classList.add('play'); }
+  function fireBeam(){ if (beamPanel && !reduce) beamPanel.classList.add('sweep-go'); }
+  function fireWipe(el){ el.classList.add('wipe-in'); }
+  function showAllReveals(){ revealEls.forEach(function(el){ el.classList.add('fx-in'); }); }
+
+  var watched = [];
+  function watch(el, fn){ watched.push({el: el, fn: fn, done: false}); }
+  revealEls.forEach(function(el){ watch(el, function(){ el.classList.add('fx-in'); }); });
+  wipeEls.forEach(function(el){ watch(el, function(){ fireWipe(el); }); });
+  if (splitEl) watch(splitEl, fireSplit);
+  if (cascadeBox) watch(cascadeBox, fireCascade);
+  if (beamPanel) watch(beamPanel, fireBeam);
+
+  function inView(el){ var r = el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+  function sweep(){
+    watched.forEach(function(w){ if (!w.done && inView(w.el)) { w.done = true; w.fn(); } });
+  }
+  if (hasIO && !reduce) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        watched.forEach(function(w){ if (w.el === e.target && !w.done) { w.done = true; w.fn(); } });
+        io.unobserve(e.target);
+      });
+    }, {threshold: 0});
+    watched.forEach(function(w){ io.observe(w.el); });
+  } else {
+    watched.forEach(function(w){ w.done = true; w.fn(); });
+  }
+  sweep();
+  window.addEventListener('load', sweep);
+  setTimeout(sweep, 1800);
+  setTimeout(sweep, 4000);
+  setTimeout(function(){
+    root.classList.add('fx-all');
+    root.classList.add('fx2-all');
+    watched.forEach(function(w){ if (!w.done) { w.done = true; w.fn(); } });
+  }, 7000);
+
+  /* ---------- contadores (terminam exatamente no texto final) ---------- */
+  function runCounter(el){
+    var finalText = el.getAttribute('data-final');
+    var target = parseFloat(el.getAttribute('data-count'));
+    var dec = parseInt(el.getAttribute('data-decimals') || '0', 10);
+    if (reduce || isNaN(target)) { el.textContent = finalText; return; }
+    var dur = 1200, t0 = null;
+    function fmt(v){ return v.toFixed(dec).replace('.', ','); }
+    function step(ts){
+      if (!t0) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmt(target * eased);
+      if (p < 1) { requestAnimationFrame(step); } else { el.textContent = finalText; }
+    }
+    requestAnimationFrame(step);
+  }
+  var counters = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
+  var counted = [];
+  function watchCounter(el){
+    var item = {el: el, done: false};
+    counted.push(item);
+    if (hasIO && !reduce) {
+      var ioC = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if (e.isIntersecting) { runCounter(e.target); ioC.unobserve(e.target); } });
+      }, {threshold: 0});
+      ioC.observe(el);
+    } else { runCounter(el); }
+  }
+  counters.forEach(watchCounter);
+
+  /* ---------- tilt 3D + brilho (mouse e toque) ---------- */
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  document.querySelectorAll('.tilt').forEach(function(card){
+    function setGlow(e){
+      var r = card.getBoundingClientRect();
+      if (!r.width || !r.height) return null;
+      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--mx', (x * 100) + '%');
+      card.style.setProperty('--my', (y * 100) + '%');
+      return {x: x, y: y};
+    }
+    card.addEventListener('pointermove', function(e){
+      var p = setGlow(e);
+      if (p && fine && !reduce) {
+        card.style.transform = 'perspective(800px) rotateX(' + ((0.5 - p.y) * 6).toFixed(2) + 'deg) rotateY(' + ((p.x - 0.5) * 8).toFixed(2) + 'deg)';
+      }
+    });
+    card.addEventListener('pointerdown', function(e){ setGlow(e); card.classList.add('glow'); });
+    card.addEventListener('pointerup', function(){ card.classList.remove('glow'); });
+    card.addEventListener('pointerleave', function(){ card.style.transform = ''; card.classList.remove('glow'); });
+    card.addEventListener('pointercancel', function(){ card.style.transform = ''; card.classList.remove('glow'); });
+  });
+
+  /* ---------- botões de rever ---------- */
+  document.querySelectorAll('[data-replay]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var kind = btn.getAttribute('data-replay');
+      if (kind === 'cascade' && cascadeBox) {
+        cascadeBox.classList.remove('play');
+        void cascadeBox.offsetWidth;
+        cascadeBox.classList.add('play');
+      }
+      if (kind === 'split' && splitEl) {
+        splitEl.classList.remove('split-in');
+        void splitEl.offsetWidth;
+        setTimeout(fireSplit, 60);
+      }
+      if (kind === 'counters') { counters.forEach(runCounter); }
+      if (kind === 'wipe') {
+        wipeEls.forEach(function(el){
+          el.classList.remove('wipe-in');
+          void el.offsetWidth;
+          setTimeout(function(){ fireWipe(el); }, 60);
+        });
+      }
+      if (kind === 'beam' && beamPanel) {
+        beamPanel.classList.remove('sweep-go');
+        void beamPanel.offsetWidth;
+        setTimeout(fireBeam, 60);
+      }
+      if (kind === 'opening') {
+        window.__openingKeep = true;
+        if (!document.body.contains(opening)) document.body.insertBefore(opening, document.body.firstChild);
+        showOpening();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
