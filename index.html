@@ -44,10 +44,15 @@ header.site{position:fixed;top:0;left:0;right:0;z-index:1200;background:#0F1115;
 .hd-sub{display:block;font-family:var(--font-b);font-weight:500;font-size:.62rem;letter-spacing:.3em;color:var(--green);margin-top:2px}
 .hd-pill{margin-left:auto;flex:0 0 auto;font-size:.66rem;font-weight:700;letter-spacing:.08em;color:#0F1115;background:var(--green);border-radius:999px;padding:6px 12px;text-transform:uppercase}
 
-/* ---------- abertura cinematográfica (efeito 12) ---------- */
+/* ---------- abertura cinematográfica (efeito 12) ----------
+   À prova de falha: some sozinha por animação CSS (~3,6s) mesmo sem JS;
+   o JS só antecipa (toque/clique/rolagem). Sem JS nenhum, nem aparece. */
 #opening{display:none}
-html.fx #opening{position:fixed;inset:0;z-index:2000;background:#0F1115;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .9s ease,visibility .9s;padding:24px}
+html.fx #opening{position:fixed;inset:0;z-index:2000;background:#0F1115;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .9s ease,visibility .9s;padding:24px;animation:opAutoHide .7s ease 3.6s forwards}
+html.fx #opening.live{animation:none;opacity:1;visibility:visible;pointer-events:auto}
 html.fx #opening.done{opacity:0;visibility:hidden;pointer-events:none}
+html.net-done #opening{display:none!important}
+@keyframes opAutoHide{to{opacity:0;visibility:hidden}}
 #opening .o-mark{width:104px;height:104px;border:2px solid var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--font-d);font-weight:800;font-size:3rem;color:#fff;animation:opIn 1.4s ease both}
 #opening .o-line{width:0;height:2px;background:var(--green);animation:opLine 1.3s .45s ease forwards}
 #opening .o-name{font-family:var(--font-d);font-weight:800;font-size:clamp(1.25rem,5vw,1.8rem);letter-spacing:.42em;text-indent:.42em;color:#fff;animation:opIn 1.1s .65s ease both;text-align:center}
@@ -119,6 +124,7 @@ html.fx-all [data-fx]{opacity:1!important;transform:none!important}
 .demo-hero .dh-row{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
 html.fx .cst{opacity:0}
 html.fx .play .cst{animation:fxUp .7s cubic-bezier(.22,.61,.36,1) both;animation-delay:var(--fxd,0s)}
+html.fx-all .cst{opacity:1!important}
 
 /* demo 2: reveal */
 .rv-grid{display:grid;gap:12px}
@@ -132,7 +138,7 @@ html.fx .play .cst{animation:fxUp .7s cubic-bezier(.22,.61,.36,1) both;animation
 .stat strong{display:block;font-family:var(--font-d);font-weight:800;font-size:clamp(1.5rem,6.4vw,2.1rem);color:var(--green);line-height:1.15}
 .stat span{font-size:.78rem;color:var(--mut-dark)}
 
-/* demo 4: marquee */
+/* demo 4: marquee (CSS puro: roda sem JS) */
 .marquee{background:var(--green);overflow:hidden;padding:14px 0;border-radius:var(--radius)}
 .mq-track{display:flex;width:max-content;animation:mqMove 24s linear infinite}
 .marquee:hover .mq-track{animation-play-state:paused}
@@ -171,7 +177,7 @@ html.fx2-all [data-wipe]{clip-path:inset(0 0 0 0)!important}
 .tilt::after{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(0,166,81,.20),transparent 62%);opacity:0;transition:opacity .35s;pointer-events:none;border-radius:inherit}
 .tilt:hover::after,.tilt.glow::after{opacity:1}
 
-/* demo 8: ken burns */
+/* demo 8: ken burns (CSS puro: roda sem JS) */
 .kb-frame{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:16/10;background:#0F1115}
 .kb-frame .kb{position:absolute;inset:-6%;background:
   radial-gradient(480px 280px at 76% 20%,rgba(55,214,127,.42),transparent 60%),
@@ -193,7 +199,7 @@ html.fx2-all [data-wipe]{clip-path:inset(0 0 0 0)!important}
 .prog-demo .pd-fill{height:100%;width:100%;background:linear-gradient(90deg,var(--green),#37D67F);transform:scaleX(0);transform-origin:0 50%}
 .prog-demo p{margin-top:12px;color:var(--mut);font-size:.9rem}
 
-/* demo 11: botão pulsante + brilho */
+/* demo 11: botão pulsante + brilho (pulso em CSS puro) */
 .cta-demo{display:flex;flex-direction:column;gap:12px;max-width:420px}
 .btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:14px 22px;border-radius:999px;font-weight:700;font-size:1rem;text-decoration:none;text-align:center;position:relative;overflow:hidden;transition:transform .18s ease}
 .btn-main{background:var(--green-d);color:#fff;animation:fxPulse 2.8s ease-in-out infinite}
@@ -202,6 +208,69 @@ html.fx2-all [data-wipe]{clip-path:inset(0 0 0 0)!important}
 .btn-shine:hover::after,.btn-shine:active::after{transform:translateX(120%);transition:transform .8s ease}
 .btn:active{transform:scale(.97)}
 .btn-ghost{background:transparent;color:var(--green-d);border:1.5px solid var(--green-d);animation:none}
+
+/* demo 13: botão ímã */
+.magnet-zone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:40px 20px;background:var(--paper-soft);border:1.5px dashed #BFE3CF;border-radius:var(--radius)}
+.magnet-zone .mz-hint{font-size:.82rem;color:var(--mut);text-align:center}
+.magnet{transition:transform .35s cubic-bezier(.2,.9,.3,1.4);will-change:transform}
+
+/* demo 14: datilógrafo */
+.type-demo{background:var(--ink);border-radius:var(--radius);padding:34px 24px;color:#fff}
+.type-demo .tp-k{font-size:.66rem;font-weight:700;letter-spacing:.3em;color:var(--green);margin-bottom:10px}
+.type-demo .tp-line{font-family:var(--font-d);font-weight:800;font-size:clamp(1.3rem,5.6vw,1.9rem);line-height:1.3;min-height:2.6em}
+.type-demo .tp-cursor{display:inline-block;width:3px;height:1em;background:var(--green);margin-left:3px;vertical-align:-.12em;animation:tpBlink 1s steps(1) infinite}
+@keyframes tpBlink{50%{opacity:0}}
+
+/* demo 15: texto em curva */
+.curve-demo{display:flex;align-items:center;justify-content:center;padding:6px 0}
+.seal{position:relative;width:196px;height:196px;flex:0 0 auto}
+.seal .seal-disc{position:absolute;inset:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(55,214,127,.55),rgba(11,107,58,.95) 72%);display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-d);font-weight:800;font-size:1.7rem}
+.seal svg{position:absolute;inset:0;animation:sealSpin 18s linear infinite}
+@keyframes sealSpin{to{transform:rotate(360deg)}}
+.seal text{font-family:var(--font-b);font-weight:700;font-size:11.5px;letter-spacing:.3em;fill:var(--green-d)}
+
+/* demo 16: mosaico */
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:74px;gap:10px}
+.mz{border-radius:14px;position:relative;overflow:hidden}
+.mz span{position:absolute;left:12px;bottom:10px;color:#fff;font-family:var(--font-d);font-weight:700;font-size:.8rem}
+.mz-a{grid-column:span 2;grid-row:span 2;background:linear-gradient(140deg,#0B6B3A,#00A651)}
+.mz-b{grid-column:span 2;background:linear-gradient(140deg,#182028,#0F1115)}
+.mz-c{background:linear-gradient(140deg,#37D67F,#0B6B3A)}
+.mz-d{background:linear-gradient(140deg,#0F1115,#23282F)}
+.mz-e{grid-column:span 2;background:repeating-linear-gradient(115deg,rgba(255,255,255,.06) 0 2px,transparent 2px 22px),linear-gradient(140deg,#0B6B3A,#0F1115)}
+.mz-f{grid-column:span 2;background:radial-gradient(300px 160px at 80% 10%,rgba(55,214,127,.55),transparent 60%),linear-gradient(140deg,#141A20,#0F1115)}
+@media(max-width:560px){.mosaic{grid-template-columns:repeat(2,1fr);grid-auto-rows:64px}}
+
+/* demo 17: arco */
+.arch-wrap{display:flex;justify-content:center}
+.arch{position:relative;width:min(300px,78vw)}
+.arch::before{content:"";position:absolute;inset:0;transform:translate(12px,12px);border:2px solid var(--green);border-radius:999px 999px 24px 24px}
+.arch .arch-img{position:relative;border-radius:999px 999px 24px 24px;overflow:hidden;aspect-ratio:3/4;background:radial-gradient(320px 240px at 78% 12%,rgba(55,214,127,.5),transparent 60%),radial-gradient(300px 260px at 15% 92%,rgba(11,107,58,.55),transparent 62%),linear-gradient(160deg,#182028,#0F1115 78%)}
+.arch .arch-img span{position:absolute;left:0;right:0;bottom:18px;text-align:center;color:#fff;font-family:var(--font-d);font-weight:700;font-size:.95rem}
+
+/* demo 18: vidro sobre foto */
+.glass-frame{position:relative;border-radius:var(--radius);overflow:hidden;aspect-ratio:16/10;background:radial-gradient(480px 280px at 76% 18%,rgba(55,214,127,.45),transparent 60%),radial-gradient(400px 300px at 14% 88%,rgba(11,107,58,.6),transparent 62%),repeating-linear-gradient(115deg,rgba(255,255,255,.05) 0 2px,transparent 2px 24px),linear-gradient(150deg,#182028,#0F1115 75%);display:flex;align-items:flex-end;padding:18px}
+.glass-card{background:rgba(15,17,21,.45);backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2);border:1px solid rgba(255,255,255,.18);border-radius:16px;padding:16px 18px;color:#fff;max-width:26em}
+.glass-card h3{font-family:var(--font-d);font-weight:700;font-size:1rem;margin-bottom:4px}
+.glass-card p{font-size:.88rem;color:#E4EAE6}
+@supports not ((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){.glass-card{background:rgba(15,17,21,.85)}}
+
+/* demo 19: álbum vivo + lightbox */
+.album{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:70px;gap:10px}
+.alb{border:0;padding:0;cursor:pointer;border-radius:14px;position:relative;overflow:hidden;font-family:var(--font-d);text-align:left;-webkit-tap-highlight-color:transparent}
+.alb span{position:absolute;left:12px;bottom:10px;color:#fff;font-weight:700;font-size:.8rem}
+.alb-a{grid-column:span 2;grid-row:span 2;background:linear-gradient(140deg,#0B6B3A,#00A651)}
+.alb-b{grid-column:span 2;background:linear-gradient(140deg,#182028,#0F1115)}
+.alb-c{background:linear-gradient(140deg,#37D67F,#0B6B3A)}
+.alb-d{background:radial-gradient(260px 150px at 80% 10%,rgba(55,214,127,.55),transparent 60%),linear-gradient(140deg,#141A20,#0F1115)}
+@media(max-width:560px){.album{grid-template-columns:repeat(2,1fr);grid-auto-rows:62px}}
+#lightbox{position:fixed;inset:0;z-index:1800;background:rgba(10,12,14,.88);display:none;align-items:center;justify-content:center;padding:22px}
+#lightbox.open{display:flex}
+.lb-card{width:min(560px,100%);border-radius:20px;overflow:hidden;background:#0F1115;color:#fff}
+.lb-view{height:min(52vh,380px);position:relative}
+.lb-view span{position:absolute;left:18px;bottom:16px;font-family:var(--font-d);font-weight:700;font-size:1.05rem}
+.lb-cap{padding:16px 18px 4px;color:#D7DED9;font-size:.92rem}
+.lb-close-btn{margin:14px 18px 18px;border-color:var(--green);color:#37D67F}
 
 /* rodapé */
 footer{background:var(--ink);color:var(--mut-dark);padding:36px var(--pad-x) 44px;text-align:center;font-size:.82rem;line-height:2}
@@ -220,6 +289,27 @@ footer .f-brand{font-family:var(--font-d);font-weight:800;letter-spacing:.2em;co
 <script>document.documentElement.classList.add('fx');</script>
 </head>
 <body>
+
+<script>
+/* ============================================================
+   REDE DE SEGURANÇA EXTERNA — script mínimo e independente.
+   Não depende do script principal: se ele nem carregar, esta
+   rede libera a página inteira (estado final) e remove a
+   abertura aos 2,5s, e confere de novo aos 6s.
+   ============================================================ */
+(function(){
+  function liberar(){
+    var r = document.documentElement;
+    r.classList.add('fx-all');
+    r.classList.add('fx2-all');
+    r.classList.add('net-done');
+    var o = document.getElementById('opening');
+    if (o && o.parentNode && !window.__openingKeep) o.parentNode.removeChild(o);
+  }
+  setTimeout(function(){ if (!window.__fxAlive) liberar(); }, 2500);
+  setTimeout(function(){ if (!window.__fxAlive) liberar(); }, 6000);
+})();
+</script>
 
 <div id="rdprog" aria-hidden="true"></div>
 
@@ -269,6 +359,13 @@ footer .f-brand{font-family:var(--font-d);font-weight:800;letter-spacing:.2em;co
     <a class="chip" href="#fx10"><b>10</b>Progresso</a>
     <a class="chip" href="#fx11"><b>11</b>Botão pulsante</a>
     <a class="chip" href="#fx12"><b>12</b>Abertura</a>
+    <a class="chip" href="#fx13"><b>13</b>Botão ímã</a>
+    <a class="chip" href="#fx14"><b>14</b>Datilógrafo</a>
+    <a class="chip" href="#fx15"><b>15</b>Texto em curva</a>
+    <a class="chip" href="#fx16"><b>16</b>Mosaico</a>
+    <a class="chip" href="#fx17"><b>17</b>Arco</a>
+    <a class="chip" href="#fx18"><b>18</b>Vidro</a>
+    <a class="chip" href="#fx19"><b>19</b>Álbum vivo</a>
   </div>
 </nav>
 
@@ -313,7 +410,7 @@ footer .f-brand{font-family:var(--font-d);font-weight:800;letter-spacing:.2em;co
     <div class="stats">
       <div class="stat" data-fx><strong data-count="128" data-decimals="0" data-final="128">128</strong><span>projetos entregues*</span></div>
       <div class="stat" data-fx><strong data-count="4.9" data-decimals="1" data-final="4,9">4,9</strong><span>nota média*</span></div>
-      <div class="stat" data-fx><strong data-count="12" data-decimals="0" data-final="12">12</strong><span>efeitos neste laboratório</span></div>
+      <div class="stat" data-fx><strong data-count="19" data-decimals="0" data-final="19">19</strong><span>efeitos neste laboratório</span></div>
     </div>
     <p style="margin-top:12px;font-size:.8rem;color:var(--mut)">*Números fictícios, só pra demonstração do efeito.</p>
     <button class="replay" type="button" data-replay="counters">↻ Contar de novo</button>
@@ -441,6 +538,121 @@ footer .f-brand{font-family:var(--font-d);font-weight:800;letter-spacing:.2em;co
   </div>
 </section>
 
+<!-- 13 BOTÃO ÍMÃ (novo — caixa D2) -->
+<section class="fx-sec" id="fx13">
+  <span class="fx-tag">EFEITO 13 · NOVO</span>
+  <h2 data-fx>Botão Ímã</h2>
+  <p class="fx-when" data-fx>O botão principal “sente” o mouse se aproximando e se desloca um pouquinho na direção dele, voltando com elasticidade quando o mouse sai. É microdetalhe de site caro: a pessoa percebe o capricho sem saber explicar. Só existe no computador; no celular o botão fica quieto, como deve ser.</p>
+  <div class="demo">
+    <div class="magnet-zone" id="magnetZone">
+      <a class="btn btn-main magnet" id="magnetBtn" href="#fx13" onclick="return false">Botão principal com ímã</a>
+      <p class="mz-hint">No computador: aproxime o mouse devagar e repare que ele vem ao seu encontro.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 14 DATILÓGRAFO (novo — caixa B5) -->
+<section class="fx-sec soft" id="fx14">
+  <div class="fx-in-wrap">
+  <span class="fx-tag">EFEITO 14 · NOVO</span>
+  <h2 data-fx>Datilógrafo</h2>
+  <p class="fx-when" data-fx>Uma frase que se digita sozinha, apaga e digita a próxima. Perfeito pra rodar as especialidades da casa no topo da página, ocupando uma linha só. Aqui ele está digitando serviços de demonstração:</p>
+  <div class="demo">
+    <div class="type-demo">
+      <div class="tp-k">ESPECIALIDADES</div>
+      <div class="tp-line" aria-label="Especialidades: sites que vendem por você"><span id="typeText" aria-hidden="true"></span><span class="tp-cursor" aria-hidden="true"></span></div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- 15 TEXTO EM CURVA (novo — caixa B4) -->
+<section class="fx-sec" id="fx15">
+  <span class="fx-tag">EFEITO 15 · NOVO</span>
+  <h2 data-fx>Texto em Curva</h2>
+  <p class="fx-when" data-fx>Um selo com a frase girando devagar ao redor da marca. Vira uma assinatura visual: cada cliente ganha o seu, com a frase dele rodando. É ornamento puro, por isso gira longe do texto importante.</p>
+  <div class="demo curve-demo">
+    <div class="seal" data-fx>
+      <svg viewBox="0 0 196 196" aria-hidden="true">
+        <defs><path id="sealPath" d="M98,98 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0"/></defs>
+        <text><textPath href="#sealPath" textLength="500" lengthAdjust="spacingAndGlyphs">LABORATÓRIO DE EFEITOS • SATOTECH • FEITO À MÃO •</textPath></text>
+      </svg>
+      <div class="seal-disc" aria-hidden="true">S</div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 MOSAICO (novo — caixa A5) -->
+<section class="fx-sec soft" id="fx16">
+  <div class="fx-in-wrap">
+  <span class="fx-tag">EFEITO 16 · NOVO</span>
+  <h2 data-fx>Mosaico</h2>
+  <p class="fx-when" data-fx>Várias fotos juntas num mosaico assimétrico, com cara de capa de revista. Valoriza quem tem bastante foto boa: o espaço, a equipe, os produtos. No site real, cada bloco destes é uma foto de verdade do negócio.</p>
+  <div class="demo">
+    <div class="mosaic">
+      <div class="mz mz-a" data-fx><span>O espaço</span></div>
+      <div class="mz mz-b" data-fx><span>A equipe</span></div>
+      <div class="mz mz-c" data-fx><span>Detalhe</span></div>
+      <div class="mz mz-d" data-fx><span>Produto</span></div>
+      <div class="mz mz-e" data-fx><span>O processo</span></div>
+      <div class="mz mz-f" data-fx><span>O resultado</span></div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- 17 ARCO (novo — caixa A6) -->
+<section class="fx-sec" id="fx17">
+  <span class="fx-tag">EFEITO 17 · NOVO</span>
+  <h2 data-fx>Arco</h2>
+  <p class="fx-when" data-fx>A foto principal dentro de um arco pleno, com um anel da marca deslocado atrás. Um gesto só e a página ganha ar editorial, premium. Combina com estética, retratos, casamento e igrejas.</p>
+  <div class="demo arch-wrap">
+    <div class="arch" data-fx>
+      <div class="arch-img"><span>Foto principal em arco</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 18 VIDRO SOBRE FOTO (novo — caixa C4) -->
+<section class="fx-sec" id="fx18">
+  <span class="fx-tag">EFEITO 18 · NOVO</span>
+  <h2 data-fx>Vidro sobre Foto</h2>
+  <p class="fx-when" data-fx>Um cartão de vidro fosco sobre a foto: o texto fica fácil de ler e a imagem continua respirando atrás dele, desfocada de leve. Perfeito pra um depoimento ou uma frase forte sobre a foto do ambiente.</p>
+  <div class="demo">
+    <div class="glass-frame" data-fx>
+      <div class="glass-card">
+        <h3>“A página ficou com a cara da loja.”</h3>
+        <p>Depoimento de demonstração sobre a foto de demonstração. No site real, a foto é do seu espaço e a frase é de um cliente seu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 ÁLBUM VIVO (novo — caixa C2) -->
+<section class="fx-sec soft" id="fx19">
+  <div class="fx-in-wrap">
+  <span class="fx-tag">EFEITO 19 · NOVO</span>
+  <h2 data-fx>Álbum Vivo</h2>
+  <p class="fx-when" data-fx>Galeria em colagem com as fotos do mesmo tema; tocou numa foto, ela amplia com uma legenda contando a história dela. Foto real bem apresentada é o que mais passa confiança. Toque nas fotos:</p>
+  <div class="demo">
+    <div class="album">
+      <button class="alb alb-a" type="button" data-title="O espaço" data-cap="Foto de demonstração: no site real, esta é a foto mais aberta do seu espaço, a que faz a pessoa se imaginar lá dentro." data-bg="linear-gradient(140deg,#0B6B3A,#00A651)"><span>O espaço</span></button>
+      <button class="alb alb-b" type="button" data-title="A equipe" data-cap="Foto de demonstração: gente de verdade trabalhando passa mais confiança que qualquer efeito desta página." data-bg="linear-gradient(140deg,#182028,#0F1115)"><span>A equipe</span></button>
+      <button class="alb alb-c" type="button" data-title="O detalhe" data-cap="Foto de demonstração: o close no detalhe que só o seu negócio tem: o acabamento, o ponto certo, o capricho." data-bg="linear-gradient(140deg,#37D67F,#0B6B3A)"><span>O detalhe</span></button>
+      <button class="alb alb-d" type="button" data-title="O resultado" data-cap="Foto de demonstração: o trabalho pronto, fotografado com carinho. É esta foto que a pessoa manda pra alguém dizendo “olha aqui”." data-bg="radial-gradient(260px 150px at 80% 10%,rgba(55,214,127,.55),transparent 60%),linear-gradient(140deg,#141A20,#0F1115)"><span>O resultado</span></button>
+    </div>
+  </div>
+  </div>
+</section>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <div class="lb-card">
+    <div class="lb-view" id="lbView"><span id="lbLabel"></span></div>
+    <p class="lb-cap" id="lbCap"></p>
+    <button class="replay lb-close-btn" type="button" id="lbClose">Fechar</button>
+  </div>
+</div>
+
 <footer>
   <div class="f-brand">SATOTECH</div>
   Laboratório de efeitos: página de demonstração com conteúdo fictício, criada pra experimentar os efeitos do repertório SatoTech.
@@ -448,46 +660,63 @@ footer .f-brand{font-family:var(--font-d);font-weight:800;letter-spacing:.2em;co
 </footer>
 
 <script>
+/* ============================================================
+   SCRIPT PRINCIPAL — arquitetura reconstruída (05/12/2026).
+   Cada efeito inicializa no seu próprio módulo isolado
+   (safe): a falha de um NÃO derruba os outros. A rede externa
+   (início do body) e a sentinela (fim do body) cobrem o caso
+   de este script inteiro falhar.
+   ============================================================ */
 (function(){
   "use strict";
+  window.__fxAlive = true;
   var root = document.documentElement;
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasIO = 'IntersectionObserver' in window;
   root.classList.add('fx2');
 
-  /* ---------- progresso de leitura (topo + mini da seção 10) ---------- */
-  var pb = document.getElementById('rdprog');
-  var pdFill = document.getElementById('pdFill');
-  var pTick = false;
-  function updProg(){
-    pTick = false;
-    var h = document.documentElement;
-    var max = h.scrollHeight - window.innerHeight;
-    var v = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
-    if (pb) pb.style.transform = 'scaleX(' + v + ')';
-    if (pdFill) pdFill.style.transform = 'scaleX(' + v + ')';
+  function safe(nome, fn){
+    try { fn(); }
+    catch(e){ if (window.console && console.warn) console.warn('efeito isolado falhou:', nome, e); }
   }
-  window.addEventListener('scroll', function(){ if (!pTick) { pTick = true; requestAnimationFrame(updProg); } }, {passive:true});
-  updProg();
+
+  /* ---------- progresso de leitura (topo + mini da seção 10) ---------- */
+  safe('progresso', function(){
+    var pb = document.getElementById('rdprog');
+    var pdFill = document.getElementById('pdFill');
+    var pTick = false;
+    function updProg(){
+      pTick = false;
+      var h = document.documentElement;
+      var max = h.scrollHeight - window.innerHeight;
+      var v = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+      if (pb) pb.style.transform = 'scaleX(' + v + ')';
+      if (pdFill) pdFill.style.transform = 'scaleX(' + v + ')';
+    }
+    window.addEventListener('scroll', function(){ if (!pTick) { pTick = true; requestAnimationFrame(updProg); } }, {passive:true});
+    updProg();
+  });
 
   /* ---------- abertura cinematográfica ---------- */
-  var opening = document.getElementById('opening');
-  var openingTimer = null;
-  function killOpening(){ if (opening) opening.classList.add('done'); }
-  function showOpening(){
+  safe('abertura', function(){
+    var opening = document.getElementById('opening');
     if (!opening) return;
-    opening.classList.remove('done');
-    /* reinicia as animações internas */
-    var kids = opening.children;
-    for (var i = 0; i < kids.length; i++) {
-      kids[i].style.animation = 'none';
-      void kids[i].offsetWidth;
-      kids[i].style.animation = '';
+    var openingTimer = null;
+    function killOpening(){ opening.classList.add('done'); }
+    function showOpening(){
+      if (!document.body.contains(opening)) document.body.insertBefore(opening, document.body.firstChild.nextSibling);
+      opening.classList.remove('done');
+      opening.classList.add('live');
+      var kids = opening.children;
+      for (var i = 0; i < kids.length; i++) {
+        kids[i].style.animation = 'none';
+        void kids[i].offsetWidth;
+        kids[i].style.animation = '';
+      }
+      clearTimeout(openingTimer);
+      openingTimer = setTimeout(killOpening, 3000);
     }
-    clearTimeout(openingTimer);
-    openingTimer = setTimeout(killOpening, 3000);
-  }
-  if (opening) {
+    window.__showOpening = showOpening;
     var seen = false;
     try { seen = !!sessionStorage.getItem('fxLabOpen'); } catch(e){}
     if (reduce || seen) {
@@ -497,18 +726,25 @@ footer .f-brand{font-family:var(--font-d);font-weight:800;letter-spacing:.2em;co
       openingTimer = setTimeout(killOpening, 3000);
       opening.addEventListener('click', killOpening);
       opening.addEventListener('touchstart', killOpening, {passive:true});
+      window.addEventListener('scroll', function sc(){
+        if (window.scrollY > 60) { killOpening(); window.removeEventListener('scroll', sc); }
+      }, {passive:true});
     }
     setTimeout(function(){ if (opening && opening.parentNode && !window.__openingKeep) opening.parentNode.removeChild(opening); }, 30000);
-  }
+  });
 
   /* ---------- feixe de luz do hero (uma vez, ao fim da cascata) ---------- */
-  var heroVisual = document.getElementById('heroVisual');
-  function heroSweep(){ if (heroVisual) heroVisual.classList.add('sweep-go'); }
-  if (!reduce && heroVisual) { setTimeout(heroSweep, 1500); setTimeout(heroSweep, 3800); }
+  safe('feixe-hero', function(){
+    var heroVisual = document.getElementById('heroVisual');
+    if (!heroVisual) return;
+    function heroSweep(){ heroVisual.classList.add('sweep-go'); }
+    if (!reduce) { setTimeout(heroSweep, 1500); setTimeout(heroSweep, 3800); }
+  });
 
   /* ---------- split reveal (seção 5) ---------- */
   var splitEl = document.getElementById('demoSplit');
-  if (splitEl) {
+  safe('split-build', function(){
+    if (!splitEl) return;
     var idx = 0, frag = document.createDocumentFragment();
     splitEl.textContent.split(/(\s+)/).forEach(function(part){
       if (!part) return;
@@ -520,54 +756,58 @@ footer .f-brand{font-family:var(--font-d);font-weight:800;letter-spacing:.2em;co
     });
     splitEl.textContent = '';
     splitEl.appendChild(frag);
-  }
+  });
   function fireSplit(){ if (splitEl) splitEl.classList.add('split-in'); }
 
-  /* ---------- reveals endurecidos + gatilhos por seção ---------- */
-  var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-fx]'));
-  var wipeEls = Array.prototype.slice.call(document.querySelectorAll('[data-wipe]'));
+  /* ---------- reveals endurecidos + gatilhos por seção + rede interna ---------- */
   var cascadeBox = document.getElementById('demoCascade');
   var beamPanel = document.getElementById('demoBeam');
-  function fireCascade(){ if (cascadeBox) cascadeBox.classList.add('play'); }
-  function fireBeam(){ if (beamPanel && !reduce) beamPanel.classList.add('sweep-go'); }
-  function fireWipe(el){ el.classList.add('wipe-in'); }
-  function showAllReveals(){ revealEls.forEach(function(el){ el.classList.add('fx-in'); }); }
+  var wipeEls = [];
+  safe('reveals', function(){
+    var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-fx]'));
+    wipeEls = Array.prototype.slice.call(document.querySelectorAll('[data-wipe]'));
+    function fireCascade(){ if (cascadeBox) cascadeBox.classList.add('play'); }
+    function fireBeam(){ if (beamPanel && !reduce) beamPanel.classList.add('sweep-go'); }
+    function fireWipe(el){ el.classList.add('wipe-in'); }
 
-  var watched = [];
-  function watch(el, fn){ watched.push({el: el, fn: fn, done: false}); }
-  revealEls.forEach(function(el){ watch(el, function(){ el.classList.add('fx-in'); }); });
-  wipeEls.forEach(function(el){ watch(el, function(){ fireWipe(el); }); });
-  if (splitEl) watch(splitEl, fireSplit);
-  if (cascadeBox) watch(cascadeBox, fireCascade);
-  if (beamPanel) watch(beamPanel, fireBeam);
+    var watched = [];
+    function watch(el, fn){ watched.push({el: el, fn: fn, done: false}); }
+    revealEls.forEach(function(el){ watch(el, function(){ el.classList.add('fx-in'); }); });
+    wipeEls.forEach(function(el){ watch(el, function(){ fireWipe(el); }); });
+    if (splitEl) watch(splitEl, fireSplit);
+    if (cascadeBox) watch(cascadeBox, fireCascade);
+    if (beamPanel) watch(beamPanel, fireBeam);
 
-  function inView(el){ var r = el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
-  function sweep(){
-    watched.forEach(function(w){ if (!w.done && inView(w.el)) { w.done = true; w.fn(); } });
-  }
-  if (hasIO && !reduce) {
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(e){
-        if (!e.isIntersecting) return;
-        watched.forEach(function(w){ if (w.el === e.target && !w.done) { w.done = true; w.fn(); } });
-        io.unobserve(e.target);
-      });
-    }, {threshold: 0});
-    watched.forEach(function(w){ io.observe(w.el); });
-  } else {
-    watched.forEach(function(w){ w.done = true; w.fn(); });
-  }
-  sweep();
-  window.addEventListener('load', sweep);
-  setTimeout(sweep, 1800);
-  setTimeout(sweep, 4000);
-  setTimeout(function(){
-    root.classList.add('fx-all');
-    root.classList.add('fx2-all');
-    watched.forEach(function(w){ if (!w.done) { w.done = true; w.fn(); } });
-  }, 7000);
+    function inView(el){ var r = el.getBoundingClientRect(); return r.top < window.innerHeight && r.bottom > 0; }
+    function sweep(){
+      watched.forEach(function(w){ if (!w.done && inView(w.el)) { w.done = true; w.fn(); } });
+    }
+    if (hasIO && !reduce) {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){
+          if (!e.isIntersecting) return;
+          watched.forEach(function(w){ if (w.el === e.target && !w.done) { w.done = true; w.fn(); } });
+          io.unobserve(e.target);
+        });
+      }, {threshold: 0});
+      watched.forEach(function(w){ io.observe(w.el); });
+    } else {
+      watched.forEach(function(w){ w.done = true; w.fn(); });
+    }
+    sweep();
+    window.addEventListener('load', sweep);
+    setTimeout(sweep, 1800);
+    setTimeout(sweep, 4000);
+    window.__fxNet = true; /* rede interna registrada: a sentinela pode descansar */
+    setTimeout(function(){
+      root.classList.add('fx-all');
+      root.classList.add('fx2-all');
+      watched.forEach(function(w){ if (!w.done) { w.done = true; w.fn(); } });
+    }, 7000);
+  });
 
   /* ---------- contadores (terminam exatamente no texto final) ---------- */
+  var counters = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
   function runCounter(el){
     var finalText = el.getAttribute('data-final');
     var target = parseFloat(el.getAttribute('data-count'));
@@ -584,78 +824,169 @@ footer .f-brand{font-family:var(--font-d);font-weight:800;letter-spacing:.2em;co
     }
     requestAnimationFrame(step);
   }
-  var counters = Array.prototype.slice.call(document.querySelectorAll('[data-count]'));
-  var counted = [];
-  function watchCounter(el){
-    var item = {el: el, done: false};
-    counted.push(item);
-    if (hasIO && !reduce) {
-      var ioC = new IntersectionObserver(function(entries){
-        entries.forEach(function(e){ if (e.isIntersecting) { runCounter(e.target); ioC.unobserve(e.target); } });
-      }, {threshold: 0});
-      ioC.observe(el);
-    } else { runCounter(el); }
-  }
-  counters.forEach(watchCounter);
+  safe('contadores', function(){
+    counters.forEach(function(el){
+      if (hasIO && !reduce) {
+        var ioC = new IntersectionObserver(function(entries){
+          entries.forEach(function(e){ if (e.isIntersecting) { runCounter(e.target); ioC.unobserve(e.target); } });
+        }, {threshold: 0});
+        ioC.observe(el);
+      } else { runCounter(el); }
+    });
+  });
 
   /* ---------- tilt 3D + brilho (mouse e toque) ---------- */
-  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  document.querySelectorAll('.tilt').forEach(function(card){
-    function setGlow(e){
-      var r = card.getBoundingClientRect();
-      if (!r.width || !r.height) return null;
-      var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      card.style.setProperty('--mx', (x * 100) + '%');
-      card.style.setProperty('--my', (y * 100) + '%');
-      return {x: x, y: y};
-    }
-    card.addEventListener('pointermove', function(e){
-      var p = setGlow(e);
-      if (p && fine && !reduce) {
-        card.style.transform = 'perspective(800px) rotateX(' + ((0.5 - p.y) * 6).toFixed(2) + 'deg) rotateY(' + ((p.x - 0.5) * 8).toFixed(2) + 'deg)';
+  safe('tilt', function(){
+    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    document.querySelectorAll('.tilt').forEach(function(card){
+      function setGlow(e){
+        var r = card.getBoundingClientRect();
+        if (!r.width || !r.height) return null;
+        var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        card.style.setProperty('--mx', (x * 100) + '%');
+        card.style.setProperty('--my', (y * 100) + '%');
+        return {x: x, y: y};
       }
+      card.addEventListener('pointermove', function(e){
+        var p = setGlow(e);
+        if (p && fine && !reduce) {
+          card.style.transform = 'perspective(800px) rotateX(' + ((0.5 - p.y) * 6).toFixed(2) + 'deg) rotateY(' + ((p.x - 0.5) * 8).toFixed(2) + 'deg)';
+        }
+      });
+      card.addEventListener('pointerdown', function(e){ setGlow(e); card.classList.add('glow'); });
+      card.addEventListener('pointerup', function(){ card.classList.remove('glow'); });
+      card.addEventListener('pointerleave', function(){ card.style.transform = ''; card.classList.remove('glow'); });
+      card.addEventListener('pointercancel', function(){ card.style.transform = ''; card.classList.remove('glow'); });
     });
-    card.addEventListener('pointerdown', function(e){ setGlow(e); card.classList.add('glow'); });
-    card.addEventListener('pointerup', function(){ card.classList.remove('glow'); });
-    card.addEventListener('pointerleave', function(){ card.style.transform = ''; card.classList.remove('glow'); });
-    card.addEventListener('pointercancel', function(){ card.style.transform = ''; card.classList.remove('glow'); });
+  });
+
+  /* ---------- NOVO: botão ímã (caixa D2) ---------- */
+  safe('botao-ima', function(){
+    var zone = document.getElementById('magnetZone');
+    var btn = document.getElementById('magnetBtn');
+    if (!zone || !btn) return;
+    if (reduce) return;
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    zone.addEventListener('pointermove', function(e){
+      var r = btn.getBoundingClientRect();
+      var dx = (e.clientX - (r.left + r.width / 2)) * 0.25;
+      var dy = (e.clientY - (r.top + r.height / 2)) * 0.35;
+      var max = 14;
+      dx = Math.max(-max, Math.min(max, dx));
+      dy = Math.max(-max, Math.min(max, dy));
+      btn.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px)';
+    });
+    zone.addEventListener('pointerleave', function(){ btn.style.transform = ''; });
+  });
+
+  /* ---------- NOVO: datilógrafo (caixa B5) ---------- */
+  safe('datilografo', function(){
+    var el = document.getElementById('typeText');
+    if (!el) return;
+    var frases = ['Sites que vendem por você', 'Páginas rápidas no celular', 'Design que passa confiança', 'Sua marca em destaque'];
+    if (reduce) { el.textContent = frases[0]; return; }
+    var fi = 0, ci = 0, del = false, t = null, running = false;
+    function tick(){
+      if (!running) return;
+      var f = frases[fi];
+      if (!del) {
+        ci++;
+        el.textContent = f.slice(0, ci);
+        if (ci === f.length) { del = true; t = setTimeout(tick, 1700); return; }
+        t = setTimeout(tick, 65);
+      } else {
+        ci--;
+        el.textContent = f.slice(0, ci);
+        if (ci === 0) { del = false; fi = (fi + 1) % frases.length; t = setTimeout(tick, 350); return; }
+        t = setTimeout(tick, 32);
+      }
+    }
+    function start(){ if (running) return; running = true; tick(); }
+    function stop(){ running = false; clearTimeout(t); }
+    if (hasIO) {
+      var ioT = new IntersectionObserver(function(entries){
+        entries.forEach(function(e){ if (e.isIntersecting) start(); else stop(); });
+      }, {threshold: 0});
+      ioT.observe(el);
+    } else { start(); }
+  });
+
+  /* ---------- NOVO: álbum vivo / lightbox (caixa C2) ---------- */
+  safe('album', function(){
+    var lb = document.getElementById('lightbox');
+    if (!lb) return;
+    var view = document.getElementById('lbView');
+    var cap = document.getElementById('lbCap');
+    var label = document.getElementById('lbLabel');
+    function open(btn){
+      view.style.background = btn.getAttribute('data-bg');
+      label.textContent = btn.getAttribute('data-title');
+      cap.textContent = btn.getAttribute('data-cap');
+      lb.classList.add('open');
+    }
+    function close(){ lb.classList.remove('open'); }
+    document.querySelectorAll('.alb').forEach(function(b){
+      b.addEventListener('click', function(){ open(b); });
+    });
+    lb.addEventListener('click', function(e){ if (e.target === lb) close(); });
+    document.getElementById('lbClose').addEventListener('click', close);
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
   });
 
   /* ---------- botões de rever ---------- */
-  document.querySelectorAll('[data-replay]').forEach(function(btn){
-    btn.addEventListener('click', function(){
-      var kind = btn.getAttribute('data-replay');
-      if (kind === 'cascade' && cascadeBox) {
-        cascadeBox.classList.remove('play');
-        void cascadeBox.offsetWidth;
-        cascadeBox.classList.add('play');
-      }
-      if (kind === 'split' && splitEl) {
-        splitEl.classList.remove('split-in');
-        void splitEl.offsetWidth;
-        setTimeout(fireSplit, 60);
-      }
-      if (kind === 'counters') { counters.forEach(runCounter); }
-      if (kind === 'wipe') {
-        wipeEls.forEach(function(el){
-          el.classList.remove('wipe-in');
-          void el.offsetWidth;
-          setTimeout(function(){ fireWipe(el); }, 60);
-        });
-      }
-      if (kind === 'beam' && beamPanel) {
-        beamPanel.classList.remove('sweep-go');
-        void beamPanel.offsetWidth;
-        setTimeout(fireBeam, 60);
-      }
-      if (kind === 'opening') {
-        window.__openingKeep = true;
-        if (!document.body.contains(opening)) document.body.insertBefore(opening, document.body.firstChild);
-        showOpening();
-      }
+  safe('replays', function(){
+    document.querySelectorAll('[data-replay]').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var kind = btn.getAttribute('data-replay');
+        if (kind === 'cascade' && cascadeBox) {
+          cascadeBox.classList.remove('play');
+          void cascadeBox.offsetWidth;
+          cascadeBox.classList.add('play');
+        }
+        if (kind === 'split' && splitEl) {
+          splitEl.classList.remove('split-in');
+          void splitEl.offsetWidth;
+          setTimeout(fireSplit, 60);
+        }
+        if (kind === 'counters') { counters.forEach(runCounter); }
+        if (kind === 'wipe') {
+          wipeEls.forEach(function(el){
+            el.classList.remove('wipe-in');
+            void el.offsetWidth;
+            setTimeout(function(){ el.classList.add('wipe-in'); }, 60);
+          });
+        }
+        if (kind === 'beam' && beamPanel) {
+          beamPanel.classList.remove('sweep-go');
+          void beamPanel.offsetWidth;
+          setTimeout(function(){ if (!reduce) beamPanel.classList.add('sweep-go'); }, 60);
+        }
+        if (kind === 'opening' && window.__showOpening) {
+          window.__openingKeep = true;
+          window.__showOpening();
+        }
+      });
     });
   });
 })();
+</script>
+
+<script>
+/* ============================================================
+   SENTINELA FINAL — independente do script principal.
+   Se aos 6,5s a rede interna dos reveals não tiver sido
+   registrada (__fxNet), libera tudo à força.
+   ============================================================ */
+setTimeout(function(){
+  if (!window.__fxNet) {
+    var r = document.documentElement;
+    r.classList.add('fx-all');
+    r.classList.add('fx2-all');
+    r.classList.add('net-done');
+    var o = document.getElementById('opening');
+    if (o && o.parentNode && !window.__openingKeep) o.parentNode.removeChild(o);
+  }
+}, 6500);
 </script>
 </body>
 </html>
