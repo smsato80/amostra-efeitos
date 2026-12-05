@@ -27,6 +27,11 @@ Página-vitrine interativa pra o Minoru experimentar, um por um, os 12 efeitos d
 - Console: único erro = ERR_TUNNEL_CONNECTION_FAILED do Google Fonts (proxy da VM bloqueia; limitação conhecida, na internet aberta carrega normal).
 - Capturas olhadas: topo, meio (seções 5–6) e fim (seção 12 + rodapé) em 390px; arquivos auditoria-*.png nesta pasta.
 
+## Publicação
+- Repo: smsato80/amostra-efeitos; URL: https://smsato80.github.io/amostra-efeitos/
+- SHA-256 do index.html local = servido na URL pública: `5c90ef016b007ed7f5b63a627d3cb85f16783c2b26e9a78bd6e8dde0139da61d` (conferido por curl após o build do Pages).
+- Re-render independente dos bytes servidos (390px): 0 presos no teste do salto, overflow 0, contadores exatos, cabeçalho opaco.
+
 ## NÃO VERIFICADO
 - Tilt 3D com mouse físico (validado por código e estilos computados no headless; o brilho por ponteiro e o equivalente de toque estão implementados e o brilho responde a pointerdown/move).
 - Google Fonts no QA local (proxy da VM); na internet aberta, carrega Montserrat/Inter.
